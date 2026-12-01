@@ -1,0 +1,11 @@
+{
+  "name": "spatial-ui-portfolio",
+  "version": "1.0.0",
+  "description": "Minimalistic futuristic Spatial UI portfolio built with Vanilla Three.js, MeshPhysicalMaterial optical glass refraction, and liquid chrome geometry.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "Nilesh",
+  "license": "MIT"
+}
