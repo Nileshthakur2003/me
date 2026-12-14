@@ -4,7 +4,7 @@
  */
 
 const PERM = new Uint8Array(512);
-const GRAD2 = [
+const GRAD2: [number, number][] = [
   [1, 1], [-1, 1], [1, -1], [-1, -1],
   [1, 0], [-1, 0], [0, 1], [0, -1]
 ];
@@ -27,20 +27,20 @@ const GRAD2 = [
   }
 })();
 
-function fade(t) {
+function fade(t: number): number {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
-function lerp(a, b, t) {
+function lerp(a: number, b: number, t: number): number {
   return a + t * (b - a);
 }
 
-function grad(hash, x, y) {
+function grad(hash: number, x: number, y: number): number {
   const g = GRAD2[hash & 7];
   return g[0] * x + g[1] * y;
 }
 
-export function perlin2D(x, y) {
+export function perlin2D(x: number, y: number): number {
   const xi = Math.floor(x) & 255;
   const yi = Math.floor(y) & 255;
   const xf = x - Math.floor(x);
@@ -60,10 +60,7 @@ export function perlin2D(x, y) {
   return lerp(x1, x2, v);
 }
 
-/**
- * Multi-octave ridged/smooth fractional Brownian motion
- */
-export function fbm2D(x, y, octaves = 3) {
+export function fbm2D(x: number, y: number, octaves = 3): number {
   let value = 0;
   let amplitude = 1.0;
   let frequency = 1.0;
@@ -71,7 +68,6 @@ export function fbm2D(x, y, octaves = 3) {
 
   for (let i = 0; i < octaves; i++) {
     const n = perlin2D(x * frequency, y * frequency);
-    // Subtle ridge shaping for dark sculpted rock feel
     const ridge = 1.0 - Math.abs(n);
     value += (n * 0.65 + (ridge * ridge - 0.5) * 0.45) * amplitude;
     norm += amplitude;

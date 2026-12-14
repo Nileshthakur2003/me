@@ -1,11 +1,25 @@
 {
-  "name": "spatial-ui-portfolio",
+  "name": "spatial-portfolio-nextjs",
   "version": "1.0.0",
-  "description": "Minimalistic futuristic Spatial UI portfolio built with Vanilla Three.js, MeshPhysicalMaterial optical glass refraction, and liquid chrome geometry.",
-  "main": "index.html",
+  "private": true,
+  "description": "Coarse-grained solid 3D paper Spatial UI portfolio built with Next.js App Router, TypeScript, and Three.js.",
   "scripts": {
-    "start": "npx serve ."
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
-  "author": "Nilesh",
-  "license": "MIT"
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.0"
+  }
 }

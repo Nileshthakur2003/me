@@ -1,35 +1,45 @@
-# Spatial UI Developer Portfolio — Layered Wireframe Terrain & Smoked Glass
+# Spatial UI Developer Portfolio — Next.js App Router + Three.js
 
-A minimalistic, futuristic **Spatial UI** portfolio built with **Vanilla Three.js**, pairing a dark sculpted wireframe topographic landscape with tactile, smoked-glass UI capsules (`border-radius: 28px` / `999px`).
+A minimalistic, futuristic **Spatial UI** portfolio rebuilt in **Next.js (App Router + TypeScript)** and **Three.js**, pairing a dark sculpted wireframe topographic landscape with **coarse-grained solid 3D paper-cardstock capsules** and **lively glowing solid loaders / `%` status showers**.
 
-## Highlights & Future-Proof Features
+## Highlights
 
-- **Obsidian Monochrome Palette:** `#0b0c0e` to `#141619` void, `#24272c` charcoal stone highlights, `#ffffff` crisp active accents, and `#8e939e` silver-gray labels.
-- **Layered Wireframe Terrain (`js/scene/TerrainScene.js` & `js/scene/noise.js`):**
-  - Single tilted `PlaneGeometry` sculpted via 2D ridged gradient noise (`fbm2D`).
-  - Dark matte obsidian base mesh (`#0d0e11`) + elevation-shaded holographic wireframe overlay (`+0.02` Y offset) + 4 subtle topographic landmark beacons linked to each project.
-  - WebGL context-loss & missing-WebGL CSS fallback, `devicePixelRatio` capped at `2`, and `prefers-reduced-motion` support.
-- **Spatial Command Palette (`Cmd/Ctrl + K`):** Smoked-glass quick-launcher to jump to any page (`1`–`4`), inspect any project, copy contact email, open Resume, or toggle 3D terrain motion.
-- **Print-Ready Curriculum Vitae:** Built-in `@media print` stylesheet inside the Resume capsule (`Print / PDF` button) for clean white-paper PDF exports.
-- **Webhook-Ready Collaboration Terminal:** Supports an optional `formEndpoint` in `js/data/collaborate.js` (e.g. Formspree / custom API) with automatic `localStorage` logging and `mailto:` fallback.
+- **Persistent Three.js Wireframe Terrain (`src/components/TerrainCanvas.tsx`):** Lives in the root `layout.tsx` so navigating across routes smoothly pans the camera and illuminates ridge beacons **without reloading the WebGL context**.
+- **Coarse-Grained Solid 3D Paper UI (`src/app/globals.css`):** Pressed mineral cardstock surfaces with fractal SVG paper grain, top bevels, debossed input wells, and tactile 3D keycap extrusions.
+- **Lively Glowing Solid Loaders & `%` Showers:** Animated 3-bar HUD equalizer & route sync bar, SVG readiness ring gauge, sweeping luminous `%` capability & metric bars, project status showers, and multi-stage transmission loaders.
+- **Spatial Command Palette (`Cmd/Ctrl + K`):** Quick-launcher to jump across routes (`1`–`5`), inspect any project, copy email, open/print Resume, or toggle terrain motion.
+- **Print-Ready Curriculum Vitae:** Built-in `@media print` stylesheet inside `ResumeModal`.
 
-## Four-Page Structure (`#/about`, `#/projects`, `#/products`, `#/collaborate`)
+## Five App Router Routes
 
-1. **About Me (`#/about`)** — Left-aligned smoked-glass capsule with staggered capability dot tracks, compact timeline, and circular action controls.
-2. **My Projects (`#/projects`)** — Project switcher (`←` / `→` buttons, keyboard arrows, and right vertical index rail `01`–`04`) with expandable **System Notes** and synchronized terrain camera panning + ridge beacons.
-3. **My Products (`#/products`)** — Filterable (`All`, `LIVE`, `OPEN SOURCE`, `BETA`) 2-column grid of product capsules with metric tracks, one-click CLI install copy pills, and solid white `↗` launch buttons.
-4. **Collaborate (`#/collaborate`)** — Centered smoked-glass terminal with pill inputs, selectable track tabs, and `Transmission logged // 200 OK` confirmation.
+1. **`/` & `/about`** — Left-aligned cardstock capsule with animated readiness ring, glowing capability tracks, and compact timeline.
+2. **`/projects`** — Project switcher (`←` / `→` buttons, keyboard arrows, and vertical index rail `01`–`04`) with expandable **System Notes**, live status shower, and synchronized terrain camera panning + ridge beacons.
+3. **`/products`** — Filterable (`All`, `LIVE`, `OPEN SOURCE`, `BETA`) 2-column grid of product capsules with glowing metric tracks, one-click CLI install copy pills, and solid white `↗` launch buttons.
+4. **`/collaborate`** — Centered paper terminal with pill inputs, selectable track tabs, and animated multi-stage transmission loader.
+5. **`/vault`** — SHA-256 verified Secret Passphrase Vault (`src/data/vault.ts`) unlocking private gifts, offer codes, or messages.
 
-## Running Locally
+## Customizing Vault Passphrases
+
+Edit `src/data/vault.ts` and replace the sample SHA-256 hashes with digests of your own secret phrases (kept lowercase & trimmed):
 
 ```bash
-npx serve .
+node -e "console.log(require('crypto').createHash('sha256').update('your-secret-phrase').digest('hex'))"
 ```
 
-## Customizing Content
+Sample demo passphrases:
+- `obsidian-coffee-2026`
+- `neural-summit-vip`
+- `systems-guild-42`
 
-Edit the structured ES data modules in `js/data/`:
-- `js/data/about.js`
-- `js/data/projects.js`
-- `js/data/products.js`
-- `js/data/collaborate.js`
+## Getting Started
+
+```bash
+npm run dev
+```
+
+Or production build:
+
+```bash
+npm run build
+npm run start
+```

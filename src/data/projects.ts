@@ -1,13 +1,32 @@
-/**
- * Projects Data Module
- * Swap in your real engineering projects, architecture notes, and metric tracks.
- */
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  percent: number;
+}
 
-export const PROJECTS_DATA = [
+export interface ProjectItem {
+  id: string;
+  index: string;
+  badge: string;
+  statusText: string;
+  completionPercent: number;
+  title: string;
+  architecture: string;
+  architectureNotes: string[];
+  terrainCoord: { x: number; z: number };
+  metrics: ProjectMetric[];
+  stack: string[];
+  demoUrl: string;
+  sourceUrl: string;
+}
+
+export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'tensorpulse',
     index: '01',
     badge: 'ML Systems',
+    statusText: 'BENCHMARK VERIFIED',
+    completionPercent: 100,
     title: 'TensorPulse Edge Inference Engine',
     architecture:
       'Quantized transformer serving runtime written in C++20 & Python. Uses continuous request batching, custom ONNX/TensorRT execution graphs, and zero-copy shared memory queues to minimize tail latency under burst traffic.',
@@ -17,9 +36,9 @@ export const PROJECTS_DATA = [
     ],
     terrainCoord: { x: -3.2, z: -1.3 },
     metrics: [
-      { label: 'P99 Latency', value: '11.4 ms', filled: 9, total: 10 },
-      { label: 'Throughput', value: '14.2k tok/s', filled: 9, total: 10 },
-      { label: 'GPU Utilization', value: '94.6%', filled: 9, total: 10 }
+      { label: 'P99 Latency SLA', value: '11.4 ms', percent: 94 },
+      { label: 'Throughput Target', value: '14.2k tok/s', percent: 92 },
+      { label: 'GPU Utilization', value: '94.6%', percent: 95 }
     ],
     stack: ['Python', 'PyTorch', 'TensorRT', 'C++20', 'ONNX'],
     demoUrl: 'https://github.com',
@@ -29,6 +48,8 @@ export const PROJECTS_DATA = [
     id: 'hyperflow',
     index: '02',
     badge: 'Distributed Core',
+    statusText: 'CLUSTER HEALTHY',
+    completionPercent: 99,
     title: 'HyperFlow Event Mesh',
     architecture:
       'Fault-tolerant distributed event streaming backbone powered by lock-free Go ring buffers, Raft state replication, and an adaptive WebSocket React console visualizing cluster topology at 60 FPS.',
@@ -38,9 +59,9 @@ export const PROJECTS_DATA = [
     ],
     terrainCoord: { x: -0.9, z: -1.7 },
     metrics: [
-      { label: 'Throughput', value: '150k ev/s', filled: 10, total: 10 },
-      { label: 'Tail Delay', value: '6.8 ms', filled: 9, total: 10 },
-      { label: 'Availability', value: '99.99%', filled: 10, total: 10 }
+      { label: 'Event Throughput', value: '150k ev/s', percent: 98 },
+      { label: 'Tail Delay Budget', value: '6.8 ms', percent: 93 },
+      { label: 'Availability', value: '99.99%', percent: 100 }
     ],
     stack: ['Go', 'Kafka', 'gRPC', 'Redis', 'TypeScript'],
     demoUrl: 'https://github.com',
@@ -50,6 +71,8 @@ export const PROJECTS_DATA = [
     id: 'helixdb',
     index: '03',
     badge: 'Vector RAG',
+    statusText: 'INDEX SYNCED',
+    completionPercent: 96,
     title: 'HelixDB Hybrid Retrieval Core',
     architecture:
       'Multi-tenant hybrid HNSW + BM25 retrieval service featuring AST-aware semantic chunking, cross-encoder GPU reranking, and deterministic citation provenance across 24M dense embeddings.',
@@ -59,9 +82,9 @@ export const PROJECTS_DATA = [
     ],
     terrainCoord: { x: 1.5, z: -1.4 },
     metrics: [
-      { label: 'Recall@10', value: '98.4%', filled: 10, total: 10 },
-      { label: 'Query Latency', value: '16.2 ms', filled: 8, total: 10 },
-      { label: 'Compression', value: '-78.4%', filled: 8, total: 10 }
+      { label: 'Recall@10 Score', value: '98.4%', percent: 98 },
+      { label: 'Query Speed SLA', value: '16.2 ms', percent: 89 },
+      { label: 'Payload Savings', value: '-78.4%', percent: 78 }
     ],
     stack: ['Rust', 'Python', 'pgvector', 'Qdrant', 'React'],
     demoUrl: 'https://github.com',
@@ -71,6 +94,8 @@ export const PROJECTS_DATA = [
     id: 'nebula-gpu',
     index: '04',
     badge: 'Cloud Infra',
+    statusText: 'AUTOSCALER ACTIVE',
+    completionPercent: 94,
     title: 'Nebula GPU Autoscaler',
     architecture:
       'Predictive Kubernetes control-plane operator forecasting inference demand 90 seconds ahead, bin-packing fractional MIG GPU slices with snapshot warm-start recovery and Three.js cluster diagnostics.',
@@ -80,9 +105,9 @@ export const PROJECTS_DATA = [
     ],
     terrainCoord: { x: 3.4, z: -1.6 },
     metrics: [
-      { label: 'Cost Reduction', value: '-42.0%', filled: 8, total: 10 },
-      { label: 'Cold Start', value: '380 ms', filled: 9, total: 10 },
-      { label: 'Forecast Acc.', value: '96.1%', filled: 9, total: 10 }
+      { label: 'Infra Efficiency', value: '-42.0% cost', percent: 86 },
+      { label: 'Cold-Start Gain', value: '380 ms', percent: 94 },
+      { label: 'Forecast Accuracy', value: '96.1%', percent: 96 }
     ],
     stack: ['Go', 'Kubernetes', 'Docker', 'Prometheus', 'Three.js'],
     demoUrl: 'https://github.com',
